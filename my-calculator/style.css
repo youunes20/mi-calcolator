@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+    --bg-color: #1a1a2e;
+    --calculator-bg: #0f0f1a;
+    --display-bg: #08080f;
+    --text-color: #00ff00; /* Neon Green */
+    --operator-color: #ff007f; /* Neon Pink */
+    --equal-color: #00ffff; /* Neon Cyan */
+    --btn-bg: #2b2b40;
+    --btn-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'VT323', monospace;
+    color: var(--text-color);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0, 255, 0, 0.1), transparent 70%);
+    animation: scanline 5s infinite linear;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+.calculator {
+    width: 320px;
+    background-color: var(--calculator-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    border: 2px solid #00ff00;
+    z-index: 1;
+    animation: pulseGlow 3s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 10px #000, 0 0 20px #000, 0 0 30px #000; }
+    to { box-shadow: 0 0 5px #000, 0 0 10px #000, 0 0 15px #000; }
+}
+
+.display {
+    background-color: #000;
+    height: 80px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 15px;
+    font-size: 3em;
+    font-weight: bold;
+    
+    color: #fff; /* Bdel had l'ligne bach twelli l'kteba bayda */
+    text-shadow: 0 0 5px #fff; /* Bdelna l'shadow hta hiya bach tkun bayda */
+    
+    border: 2px solid #000;
+    box-shadow: inset 0 0 10px #000;
+    overflow-x: auto;
+    white-space: nowrap;
+    animation: glitch 0s infinite linear;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0, 0); opacity: 1; }
+    20% { transform: translate(-2px, 2px); opacity: 0.8; }
+    40% { transform: translate(3px, -3px); opacity: 1; }
+    60% { transform: translate(-1px, 1px); opacity: 0.9; }
+    80% { transform: translate(4px, -4px); opacity: 1; }
+    100% { transform: translate(0, 0); opacity: 0.7; }
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    padding: 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.5em;
+    cursor: pointer;
+    background-color: var(--btn-bg);
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.btn:hover {
+    background-color: #3b3b55;
+    box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+}
+
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 3px #00ff00, inset 0 0 5px #00ff00;
+}
+
+.btn.zero {
+    grid-column: span 2;
+}
+
+.btn.operator {
+    background-color: #4d002a;
+    color: var(--operator-color);
+    text-shadow: 0 0 5px var(--operator-color);
+    border-color: var(--operator-color);
+    box-shadow: 0 0 5px var(--operator-color);
+}
+
+.btn.operator:hover {
+    background-color: #6a003a;
+    box-shadow: 0 0 10px var(--operator-color), 0 0 20px var(--operator-color);
+}
+
+.btn.equal {
+    background-color: #004d4d;
+    color: var(--equal-color);
+    text-shadow: 0 0 5px var(--equal-color);
+    border-color: var(--equal-color);
+    box-shadow: 0 0 5px var(--equal-color);
+}
+
+.btn.equal:hover {
+    background-color: #006b6b;
+    box-shadow: 0 0 10px var(--equal-color), 0 0 20px var(--equal-color);
+}
+
+/* Fading in on load */
+body {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* New Retro Grid Background (Static Version) */
+.retro-grid-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0d0d1a;
+    background-image: 
+        linear-gradient(to right, rgba(0, 255, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 255, 0, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    opacity: 0.7; /* A single, fixed opacity for a steady look */
+}
+
+/* Update the body style to remove the old background and scanline effect */
+body {
+    background-color: #0d0d1a;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: none; /* This removes the old scanline effect */
+}
+body {
+    /* Hadou kay7eydou ga3 les backgrounds li kanou 9bel */
+    background-image: url(''); /* Hna ghadir l'ism dyal l'image dyalek */
+    background-size: cover; /* Katkber l'image bach tghatti l'écran kamel */
+    background-position: center; /* Kat7et l'image f l'wst */
+    background-repeat: no-repeat; /* Kat7eyyedha bach matb9ach t3awed */
+    background-attachment: fixed; /* Bach l'image mat7erkch m3a l'page */
+    background-color: #333333; /* Had l'loun kayban ila l'image ma tle3atch, kayji m3a l'gris dyal l'image */
+    
+    /* Makansawch hadchi dyal flexbox bach l'calculator yb9a f l'wst */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* bach maybanch chi scroll ila kan l'background kber chwiya */
+    position: relative; /* important bach n9edrou n controliw chi 7wayej mn ba3d */
+}
+
+/* Hadou ila kanou kaynin, khassek t7eyydehom aw t'commenti'hom */
+body::before {
+    content: none;
+}
+
+.retro-grid-bg {
+    display: none; /* Kan 7eydou l'background dial grid li dertih 9bel */
+}body {
+    /* Hadou kay7eydou ga3 les backgrounds li kanou 9bel */
+    background-image: url('stormy_sky_4-wallpaper-1280x1024.jpg'); /* Hna ghadir l'ism dyal l'image dyalek */
+    background-size: cover; /* Katkber l'image bach tghatti l'écran kamel */
+    background-position: center; /* Kat7et l'image f l'wst */
+    background-repeat: no-repeat; /* Kat7eyyedha bach matb9ach t3awed */
+    background-attachment: fixed; /* Bach l'image mat7erkch m3a l'page */
+    background-color: #333333; /* Had l'loun kayban ila l'image ma tle3atch, kayji m3a l'gris dyal l'image */
+    
+    /* Makansawch hadchi dyal flexbox bach l'calculator yb9a f l'wst */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* bach maybanch chi scroll ila kan l'background kber chwiya */
+    position: relative; /* important bach n9edrou n controliw chi 7wayej mn ba3d */
+}
+
+/* Hadou ila kanou kaynin, khassek t7eyydehom aw t'commenti'hom */
+body::before {
+    content: none;
+}
+
+.retro-grid-bg {
+    display: none; /* Kan 7eydou l'background dial grid li dertih 9bel */
+}
+.calculator {
+    width: 320px;
+    background-color: var(--calculator-bg);
+    padding: 20px;
+    border-radius: 10px;
+    /* ...other styles... */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* A dark, black-like glow */
+    border: 2px solid #000; /* Change the border color to black */
+    /* ...other styles... */
+    z-index: 1;
+    animation: pulseGlow 9s infinite alternate;
+    
+    /* Bdelna l'valeur dial opacity bach twelli chfafa ktar */
+    opacity: 1; /* Hna bdel 0.8 b chi num akhor ila bghitiha chfafa ktar awla 9el */
+}
+.btn {
+    padding: 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.5em;
+    cursor: pointer;
+    background-color: #000; /* Loun l'assasi l'ke7l */
+    
+    /* Zid had l'ligne bach ywelli kaybyad f jnab */
+    background: radial-gradient(circle, #000 60%, #fff 100%); 
+    
+    color: #fff; /* Loun l'kteba ghadi ywelli byad bach yban */
+    
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 5px #fff; /* L'glow dial l'byad */
+}
+.btn:hover {
+    background: radial-gradient(circle, #000 40%, #fff 100%); /* L'glow ghadi yban ktar */
+    box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+}
+
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 3px #fff, inset 0 0 5px #fff;
+}
+/* Bdel had l'bloc dial .btn.operator */
+.btn.operator {
+    background-color: var(--btn-bg); /* Rddina l'loun dial l'background normal */
+    color: var(--text-color); /* Rddina l'loun dial text normal */
+    text-shadow: none; /* 7eyyedna l'shadow dial text */
+    border-color: rgba(255, 255, 255, 0.1); /* Rddina l'border normal */
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5); /* Rddina l'shadow normal */
+}
+
+.btn.operator:hover {
+    background-color: #3b3b55; /* Normal hover background */
+    box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00; /* Normal hover shadow */
+}
+
+/* Bdel had l'bloc dial .btn.equal */
+.btn.equal {
+    background-color: var(--btn-bg); /* Rddina l'loun dial l'background normal */
+    color: var(--text-color); /* Rddina l'loun dial text normal */
+    text-shadow: none; /* 7eyyedna l'shadow dial text */
+    border-color: rgba(255, 255, 255, 0.1); /* Rddina l'border normal */
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5); /* Rddina l'shadow normal */
+}
+
+.btn.equal:hover {
+    background-color: #3b3b55; /* Normal hover background */
+    box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00; /* Normal hover shadow */
+}
+/* Bdel had l'bloc dial .btn.operator */
+.btn.operator {
+    background-color: #fff; /* Loun l'assasi l'byed */
+    
+    /* Had l'ligne katgoul l'gradient ybda mn l'byed w ymchi l'ke7l */
+    background: radial-gradient(circle, #ffffff 50%, #000 100%); 
+    
+    color: #000; /* Loun l'kteba ghadi ywelli ke7l bach yban */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 5px #000; /* L'glow dial l'ke7l */
+}
+
+.btn.operator:hover {
+    background: radial-gradient(circle, #fff 10%, #000 100%);
+    box-shadow: 0 0 10px #000, 0 0 20px #000;
+}
+
+/* Bdel had l'bloc dial .btn.equal */
+.btn.equal {
+    background-color: #fff;
+    background: radial-gradient(circle, #fff 60%, #000 100%);
+    color: #000;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 5px #000;
+}
+
+.btn.equal:hover {
+    background: radial-gradient(circle, #fff 10%, #000 100%);
+    box-shadow: 0 0 10px #000, 0 0 20px #000;
+}
+/* Had l'code khassou ykhdem 100% */
+.display .result {
+    color: #fff !important; /* Had !important katferceha bash twelli bayda */
+    text-shadow: 0 0 5px #fff;
+}
